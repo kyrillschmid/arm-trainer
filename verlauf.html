@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arm-Plan"><meta name="theme-color" content="#b4451f">
+<title>Verlauf – Arm-Plan</title><style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--mute:#5d6470;--line:#dfe2e8;--acc:#b4451f;--accbg:#fbeee8;--base:#2f5f8a;--basebg:#e9f1f8}
+@media(prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c1f24;--ink:#eceef1;--mute:#a0a7b3;--line:#2e333b;--acc:#f08a5d;--accbg:#3a2218;--base:#8dbbe3;--basebg:#1b2a38}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav a{flex:none;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:600;font-size:14px}
+nav a.on{background:var(--acc);color:#fff}
+h1{font-size:26px;line-height:1.2;margin:14px 0 4px}
+h2{font-size:19px;line-height:1.3;margin:0}
+.sub{color:var(--mute);margin:0 0 12px}
+.note{background:var(--accbg);border-left:4px solid var(--acc);padding:10px 12px;border-radius:6px;margin:12px 0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+select,button,input[type=date]{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.card.base{border-left:4px solid var(--base)}
+.card.arm{border-left:4px solid var(--acc)}
+.head{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.base .num{background:var(--base)}
+.dose{font-size:22px;font-weight:700;margin:8px 0 2px}
+.target{color:var(--mute);font-size:14px;margin:0 0 10px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:2px}
+ul{margin:10px 0 0;padding-left:20px}
+.rule{font-size:13px;color:var(--mute);margin:10px 0 0}
+.last{font-size:14px;margin:12px 0 0;padding:8px 10px;background:var(--bg);border-radius:8px}
+.sets{display:grid;gap:8px;margin-top:10px}
+.set{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--mute);font-size:14px}
+.set .lbl{flex:none;width:52px;color:var(--ink);font-weight:600}
+.set input{width:72px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;text-align:center}
+.set.done{background:var(--accbg);border-color:var(--acc)}
+#status{color:var(--mute);font-size:14px}
+.del{margin-top:10px;font-size:14px;color:var(--mute)}
+.file{display:inline-block;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.file input{display:none}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mute)}
+td a{color:var(--acc);font-weight:600;text-decoration:none}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nw{white-space:nowrap}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:480px){main{padding:12px}.card{padding:12px}th,td{padding:8px}h1{font-size:23px}}
+footer{color:var(--mute);font-size:13px;margin:24px 0 40px}
+footer a{color:inherit}
+[hidden]{display:none!important}
+</style></head>
+<body><nav><a href="index.html">Übersicht</a><a href="montag.html">Montag</a><a href="dienstag.html">Dienstag</a><a href="mittwoch.html">Mittwoch</a><a href="freitag.html">Freitag</a><a href="samstag.html">Samstag</a><a href="verlauf.html" class=on>Verlauf</a></nav><main><h1>Verlauf</h1>
+<p class="sub">Alle eingetragenen Einheiten, neueste zuerst.</p>
+<div class="note">Die Einträge liegen nur in diesem Browser auf diesem Gerät. Sichere sie regelmäßig als Datei, denn beim Löschen der Browserdaten gehen sie verloren.</div>
+<div class="bar"><button id="json" type="button">Sicherung speichern</button>
+<label class="file">Sicherung laden<input id="import" type="file" accept="application/json,.json"></label>
+<button id="csv" type="button">Als CSV für Excel</button></div>
+<p id="empty" class="sub">Noch keine Einträge. Trage auf einer Tagesseite Gewicht und Wiederholungen ein.</p>
+<div id="list"></div>
+<footer>Fotos: <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (dort als gemeinfrei ausgewiesen). Hintergründe und Quellen stehen in arm-plan.md.</footer>
+</main><script>const NAMES={"montag": {"title": "Montag: Arme A + Brust/Schulter", "exs": ["Kabel-Overhead-Trizepsextension (Seil)", "Schrägbankdrücken mit Kurzhanteln", "Trizeps-Pushdown (Stange oder Seil)", "Seitheben", "Preacher Curl (SZ-Stange oder Maschine)", "Wrist Curls (Handfläche oben)"]}, "dienstag": {"title": "Dienstag: Beine + Unterarmstrecker", "exs": ["Kniebeuge (alternativ Hackenschmidt oder Beinpresse)", "Rumänisches Kreuzheben", "Beinbeuger sitzend", "Wadenheben stehend", "Wrist Extensions (Handfläche unten)", "Cable Crunch"]}, "mittwoch": {"title": "Mittwoch: Arme B + Rücken", "exs": ["Overhead-Extension sitzend (Kurzhantel oder SZ-Stange)", "Klimmzüge im Untergriff oder neutral (alternativ Latzug)", "Dips (frei oder Maschine)", "Rudern am Kabel (alternativ brustgestützt)", "Trizeps-Pushdown (Seil)", "Incline-Kurzhantel-Curl (alternativ Bayesian Curl am Kabel)", "Reverse Curl (SZ-Stange)", "Wrist Curls (Handfläche oben)"]}, "freitag": {"title": "Freitag: Arme C + Schulter", "exs": ["Kabel-Overhead-Trizepsextension (Seil)", "Kabel-Curl (alternativ Preacher Curl)", "Trizeps-Pushdown (Seil oder einarmig)", "Hammer Curl", "Wrist Curls (Handfläche oben)", "Seitheben", "Reverse Flys an der Maschine (alternativ am Kabel)"]}, "samstag": {"title": "Samstag: Beine + Unterarmstrecker", "exs": ["Beinpresse", "Beinbeuger liegend (alternativ Hyperextensions)", "Wadenheben stehend", "Wrist Extensions (Handfläche unten)", "Hängendes Beinheben"]}};</script><script>// Verlaufsseite: zeigt alle Einträge aus localStorage["armlog"], Export und Import.
+// NAMES setzt die Seite: { montag: { title: "...", exs: ["Übung 1", ...] }, ... }
+const load = () => JSON.parse(localStorage.getItem('armlog') || '{}');
+const de = v => (v || '').replace('.', ',');
+const filled = s => s && (s.kg || s.reps);
+const list = document.getElementById('list');
+const DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+
+function el(tag, text, cls) {
+  const x = document.createElement(tag);
+  if (text != null) x.textContent = text;
+  if (cls) x.className = cls;
+  return x;
+}
+function nice(d) {
+  const [y, m, day] = d.split('-').map(Number);
+  return DAYS[new Date(y, m - 1, day).getDay()] + ', ' + String(day).padStart(2, '0') + '.' + String(m).padStart(2, '0') + '.' + y;
+}
+function exName(page, i) {
+  return (NAMES[page] && NAMES[page].exs[i]) || 'Übung ' + (+i + 1);
+}
+
+function render() {
+  const log = load();
+  const dates = Object.keys(log).sort().reverse();
+  list.innerHTML = '';
+  document.getElementById('empty').hidden = dates.length > 0;
+  for (const d of dates) {
+    for (const page of Object.keys(log[d])) {
+      const card = el('section', null, 'card');
+      card.append(el('h2', nice(d)), el('p', NAMES[page] ? NAMES[page].title : page, 'target'));
+      const table = el('table');
+      for (const i of Object.keys(log[d][page]).sort((a, b) => a - b)) {
+        const sets = log[d][page][i].filter(filled);
+        if (!sets.length) continue;
+        const tr = el('tr');
+        tr.append(el('td', exName(page, i)), el('td', sets.map(s => (de(s.kg) || '?') + ' kg × ' + (s.reps || '?')).join(' · ')));
+        table.appendChild(tr);
+      }
+      const wrap = el('div', null, 'scroll');
+      wrap.appendChild(table);
+      const del = el('button', 'Einheit löschen', 'del');
+      del.onclick = () => {
+        if (!confirm('Einheit vom ' + nice(d) + ' wirklich löschen?')) return;
+        const l = load();
+        delete l[d][page];
+        if (!Object.keys(l[d]).length) delete l[d];
+        localStorage.setItem('armlog', JSON.stringify(l));
+        render();
+      };
+      card.append(wrap, del);
+      list.appendChild(card);
+    }
+  }
+}
+
+function download(name, type, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+const stamp = () => new Date().toISOString().slice(0, 10);
+
+document.getElementById('json').onclick = () =>
+  download('armlog-' + stamp() + '.json', 'application/json', JSON.stringify(load(), null, 2));
+
+document.getElementById('csv').onclick = () => {
+  const log = load(), rows = [['Datum', 'Einheit', 'Übung', 'Satz', 'kg', 'Wdh']];
+  for (const d of Object.keys(log).sort())
+    for (const page of Object.keys(log[d]))
+      for (const i of Object.keys(log[d][page]))
+        log[d][page][i].forEach((s, k) => {
+          if (filled(s)) rows.push([d, page, exName(page, i), k + 1, de(s.kg), s.reps || '']);
+        });
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\n');
+  download('armlog-' + stamp() + '.csv', 'text/csv', '﻿' + csv);
+};
+
+document.getElementById('import').onchange = async ev => {
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  let data;
+  try {
+    data = JSON.parse(await file.text());
+    if (!data || typeof data !== 'object' || Array.isArray(data) ||
+        !Object.keys(data).every(d => /^\d{4}-\d{2}-\d{2}$/.test(d))) throw 0;
+  } catch (e) {
+    alert('Die Datei ist keine gültige Sicherung.');
+    return;
+  }
+  const n = Object.keys(data).length;
+  if (!confirm(n + ' Trainingstage importieren? Gleiche Tage und Einheiten werden überschrieben.')) return;
+  const log = load();
+  for (const d of Object.keys(data)) log[d] = Object.assign(log[d] || {}, data[d]);
+  localStorage.setItem('armlog', JSON.stringify(log));
+  render();
+};
+
+render();
+</script></body></html>
