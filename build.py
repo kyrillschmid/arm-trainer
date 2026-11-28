@@ -28,6 +28,8 @@ BLOCKS = ["Woche 1–2", "Woche 3–4", "Woche 5–6", "Woche 7–8", "Woche 9 (
 
 ARM = "Arme: 0–2 Wdh. vor Versagen, letzter Satz bis Versagen. Pause 1,5–2 min."
 BASE = "Erhalt: Last halten, 1–3 Wdh. vor Versagen. Pause 2–3 min."
+CORE = "Bauch: 0–1 Wdh. vor Versagen, saubere Technik vor Last. Pause 60–90 s."
+RULES = {"arm": ARM, "base": BASE, "core": CORE}
 
 
 def ex(name, img, sets, reps, target, cues, kind="arm", alt=None):
@@ -119,6 +121,29 @@ DAYS = [
         ex("Hängendes Beinheben", "Hanging_Leg_Raise", 3, "10–15", "Bauch",
            ["Mit Zughilfen oder in Armschlaufen, damit der Griff Pause hat.", "Becken einrollen, nicht nur die Beine heben."], "base"),
     ]),
+    # Optionales Add-on, kein fester Wochentag (steht deshalb nicht in der Wochentabelle).
+    dict(file="bauch.html", day="Bauch", title="Optionales Bauchtraining", dur="ca. 25 min",
+         note="Optional, 1–2× pro Woche mit mindestens 48 h Abstand. Passt gut an Dienstag, Donnerstag oder Samstag. "
+              "Machst du sie an Dienstag oder Samstag, lass dort Cable Crunch bzw. Beinheben weg. "
+              "Keine Übung belastet den Griff, damit die Unterarme Pause haben.", exs=[
+        ex("Cable Crunch (schwer)", "Cable_Crunch", [3, 3, 4, 4, 2], "8–12", "Gerader Bauch, mit Last",
+           ["Kniend vor dem Kabelturm, Seil neben dem Kopf.", "Hüfte bleibt stehen, nur der Rumpf rollt Wirbel für Wirbel ein.",
+            "Unten 1 Sekunde halten, langsam zurück.", "Last steigern, sobald 12 Wdh. in allen Sätzen klappen."], "core"),
+        ex("Knie-/Beinheben am Barrenstuhl", "Knee_Hip_Raise_On_Parallel_Bars", [3, 3, 4, 4, 2], "10–15", "Unterer Bauch, Hüftbeuger",
+           ["Unterarme auf den Polstern, Rücken am Polster, kein Hängen am Griff.",
+            "Becken einrollen, die Knie Richtung Brust ziehen.",
+            "Wird es leicht: Beine gestreckt heben oder Kurzhantel zwischen die Füße."], "core"),
+        ex("Ab Roller", "Ab_Roller", [3, 3, 3, 3, 2], "6–12", "Gerader Bauch, Anti-Streckung",
+           ["Kniend starten, Bauch fest, Becken leicht eingerollt.",
+            "Nur so weit rausrollen, wie das Hohlkreuz ausbleibt.",
+            "Gewicht leer lassen. Wird es leicht: weiter rausrollen."], "core"),
+        ex("Pallof Press (je Seite)", "Pallof_Press", [3, 3, 3, 3, 2], "10–12", "Schräge Bauchmuskeln, Anti-Rotation",
+           ["Seitlich zum Kabel, Griff vor der Brust.", "Arme gerade nach vorn drücken, 2 Sekunden halten.",
+            "Rumpf darf sich nicht zum Kabel drehen. Wdh. pro Seite eintragen."], "core"),
+        ex("Seitstütz (je Seite)", "Side_Bridge", [2, 2, 3, 3, 1], "30–45 s", "Seitlicher Rumpf",
+           ["Ellenbogen unter der Schulter, Körper in einer Linie.", "Hüfte hoch, nicht absinken lassen.",
+            "Sekunden ins Wdh.-Feld eintragen. Wird es leicht: Scheibe auf die Hüfte."], "core"),
+    ]),
 ]
 
 CSS = """
@@ -138,7 +163,7 @@ h2{font-size:19px;line-height:1.3;margin:0}
 select,button,input[type=date]{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
 .card.base{border-left:4px solid var(--base)}
-.card.arm{border-left:4px solid var(--acc)}
+.card.arm,.card.core{border-left:4px solid var(--acc)}
 .head{display:flex;gap:10px;align-items:flex-start}
 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .base .num{background:var(--base)}
@@ -209,7 +234,7 @@ for d in DAYS:
 <figure><img src="{img_uri(x['img'] + '_1.jpg')}" alt="{e(x['name'])}, Endposition"><figcaption>Ende</figcaption></figure>
 </div>
 <ul>{cues}</ul>
-<p class="rule">{e(ARM if x['kind'] == 'arm' else BASE)}</p>
+<p class="rule">{e(RULES[x['kind']])}</p>
 <p class="last"></p>
 <div class="sets"></div>
 </section>""")
@@ -254,6 +279,8 @@ body = f"""<h1>Arm-Plan: Wochenübersicht</h1>
 <tr><td>7–8</td><td>24</td><td>16,5</td><td>14</td><td>8</td></tr>
 <tr><td>9<br>Deload</td><td>13</td><td>11</td><td>6</td><td>4</td></tr>
 </table></div><p class="rule">Trizeps und Bizeps fraktional gezählt: Grundübungen zählen halb. Nur steigern, wenn die Lasten steigen und die Ellenbogen ruhig sind.</p></div>
+<div class="card core"><h2>Optional: Bauch</h2><p class="sub">Kein fester Tag. 1–2× pro Woche, ca. 25 min, mit mindestens 48 h Abstand.</p>
+<p><a href="bauch.html">Zur Bauch-Einheit</a></p></div>
 <div class="card"><h2>Täglich</h2><ul>
 <li>ca. 2.850 kcal, ca. 145 g Protein, 3–5 g Kreatin</li>
 <li>Ziel 0,2–0,3 kg Zunahme pro Woche (Wochenmittel der Waage)</li>
