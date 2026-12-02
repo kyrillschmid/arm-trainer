@@ -29,7 +29,8 @@ BLOCKS = ["Woche 1–2", "Woche 3–4", "Woche 5–6", "Woche 7–8", "Woche 9 (
 ARM = "Arme: 0–2 Wdh. vor Versagen, letzter Satz bis Versagen. Pause 1,5–2 min."
 BASE = "Erhalt: Last halten, 1–3 Wdh. vor Versagen. Pause 2–3 min."
 CORE = "Bauch: 0–1 Wdh. vor Versagen, saubere Technik vor Last. Pause 60–90 s."
-RULES = {"arm": ARM, "base": BASE, "core": CORE}
+PUSH = "Brust/Schulter: 1–2 Wdh. vor Versagen, Last steigern wie bei den Armen. Pause 2–3 min."
+RULES = {"arm": ARM, "base": BASE, "core": CORE, "push": PUSH}
 
 
 def ex(name, img, sets, reps, target, cues, kind="arm", alt=None):
@@ -144,6 +145,32 @@ DAYS = [
            ["Ellenbogen unter der Schulter, Körper in einer Linie.", "Hüfte hoch, nicht absinken lassen.",
             "Sekunden ins Wdh.-Feld eintragen. Wird es leicht: Scheibe auf die Hüfte."], "core"),
     ]),
+    # Alternative zum Mittwoch: Brust/Schulter statt Rücken. Eigene Seite, damit das Mittwoch-Log sauber bleibt.
+    dict(file="mittwoch-push.html", day="Mi Push", title="Arme B + Brust/Schulter", dur="ca. 80 min",
+         note="Alternative zum normalen Mittwoch: Brust und Schulter statt Rücken, Armübungen bleiben gleich. "
+              "Freitag sind wieder Trizeps und Seitheben dran, deshalb hier keinen Satz zusätzlich bis Versagen bei den Drückübungen. "
+              "Fällt der Rücken öfter weg, am Freitag 3 Sätze Rudern ergänzen.", exs=[
+        ex("Overhead-Extension sitzend (Kurzhantel oder SZ-Stange)", "Seated_Triceps_Press", 3, "10–15", "Trizeps, vor allem langer Kopf",
+           ["Aufrecht sitzen, Gewicht über dem Kopf.", "Hinter dem Kopf tief absenken, Ellenbogen eng.", "Oben ganz strecken."]),
+        ex("Flachbankdrücken mit Kurzhanteln", "Dumbbell_Bench_Press", 3, "6–10", "Brust, vordere Schulter, Trizeps zählt halb",
+           ["Schulterblätter zusammen und nach unten, leichter Bogen.", "Hanteln tief neben die Brust senken, Ellenbogen ca. 45° vom Körper.",
+            "Montag war Schrägbank, heute flach für den mittleren und unteren Brustanteil."], "push"),
+        ex("Schulterdrücken sitzend mit Kurzhanteln", "Dumbbell_Shoulder_Press", 3, "8–12", "Vordere und seitliche Schulter, Trizeps zählt halb",
+           ["Lehne fast senkrecht, Rücken bleibt an der Lehne.", "Hanteln bis etwa Ohrhöhe absenken.", "Oben nicht ganz zusammenschlagen."], "push"),
+        ex("Kabel-Crossover (alternativ Butterfly-Maschine)", "Cable_Crossover", 3, "12–15", "Brust, ohne den Trizeps zu belasten",
+           ["Arme leicht gebeugt, Winkel bleibt fix.", "Hinten weit in die Dehnung gehen.", "Vorn die Hände zusammenführen, kurz drücken."], "push"),
+        ex("Seitheben (Kabel oder Kurzhantel)", "Side_Lateral_Raise", 3, "12–20", "Seitliche Schulter",
+           ["Arme leicht gebeugt, bis Schulterhöhe heben.", "Kein Schwung aus dem Rumpf.", "Langsam ablassen."], "push"),
+        ex("Trizeps-Pushdown (Seil)", "Triceps_Pushdown_-_Rope_Attachment", [0, 0, 2, 3, 1], "12–20", "Trizeps",
+           ["Kommt erst ab Woche 5 dazu.", "Seil unten auseinanderziehen.", "Ellenbogen am Körper."]),
+        ex("Incline-Kurzhantel-Curl (alternativ Bayesian Curl am Kabel)", "Incline_Dumbbell_Curl", [4, 4, 4, 4, 2], "10–15", "Bizeps in gedehnter Position",
+           ["Bank auf etwa 60°, Arme hängen hinter dem Körper.", "Ellenbogen bleiben hinten.",
+            "4 statt 3 Sätze, weil Klimmzüge und Rudern heute fehlen."]),
+        ex("Reverse Curl (SZ-Stange)", "Reverse_Barbell_Curl", 3, "10–15", "Brachioradialis, Unterarmstrecker",
+           ["Obergriff, Handgelenke gerade.", "Ellenbogen am Körper.", "Deutlich leichter als beim normalen Curl."]),
+        ex("Wrist Curls (Handfläche oben)", "Seated_Dumbbell_Palms-Up_Wrist_Curl", [3, 4, 4, 4, 2], "12–20", "Unterarmbeuger, Fingerbeuger",
+           ["Unterarme ablegen.", "Unten bis in die Finger abrollen lassen.", "Handgelenk voll beugen."]),
+    ]),
 ]
 
 CSS = """
@@ -162,11 +189,11 @@ h2{font-size:19px;line-height:1.3;margin:0}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
 select,button,input[type=date]{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
-.card.base{border-left:4px solid var(--base)}
+.card.base,.card.push{border-left:4px solid var(--base)}
 .card.arm,.card.core{border-left:4px solid var(--acc)}
 .head{display:flex;gap:10px;align-items:flex-start}
 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-.base .num{background:var(--base)}
+.base .num,.push .num{background:var(--base)}
 .dose{font-size:22px;font-weight:700;margin:8px 0 2px}
 .target{color:var(--mute);font-size:14px;margin:0 0 10px}
 .imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -281,6 +308,8 @@ body = f"""<h1>Arm-Plan: Wochenübersicht</h1>
 </table></div><p class="rule">Trizeps und Bizeps fraktional gezählt: Grundübungen zählen halb. Nur steigern, wenn die Lasten steigen und die Ellenbogen ruhig sind.</p></div>
 <div class="card core"><h2>Optional: Bauch</h2><p class="sub">Kein fester Tag. 1–2× pro Woche, ca. 25 min, mit mindestens 48 h Abstand.</p>
 <p><a href="bauch.html">Zur Bauch-Einheit</a></p></div>
+<div class="card push"><h2>Alternative Mittwoch: Brust/Schulter statt Rücken</h2><p class="sub">Gleiche Armübungen, ca. 80 min.</p>
+<p><a href="mittwoch-push.html">Zur Mi-Push-Einheit</a></p></div>
 <div class="card"><h2>Täglich</h2><ul>
 <li>ca. 2.850 kcal, ca. 145 g Protein, 3–5 g Kreatin</li>
 <li>Ziel 0,2–0,3 kg Zunahme pro Woche (Wochenmittel der Waage)</li>
